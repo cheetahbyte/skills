@@ -7,6 +7,10 @@
 - [`ship`](skills/collaboration/ship/SKILL.md): commit, push, and open or update a PR. Conventional Commits messages and titles, plus PR bodies with concise summaries, visual explanations, concrete evidence, and risk and rollback assessments. The PR body is inspired by Matt Pocock's [`engineering/pr`](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) skill.
 - [`issue`](skills/collaboration/issue/SKILL.md): draft and file bug reports, feature requests, and proposals. Uses the repository's issue templates when they exist and falls back to its own, checks for duplicates first, and files only when asked.
 
+### Design
+
+- [`tonal-surface-ui`](skills/design/tonal-surface-ui/SKILL.md): design philosophy and visual grammar for Tonal Surface Minimalism — quiet warm-neutral surfaces, machined hairline elevation, typographic hierarchy, color restraint, tactile controls, and interruptible morphing across websites, apps, and dashboards.
+
 ### Engineering
 
 - [`audit-test-effectiveness`](skills/engineering/test-effectiveness/SKILL.md): audit test suites for false confidence, verify findings with controlled mutations, and strengthen ineffective tests. Reports evidence, unaudited scope, production defects, and flaky tests; requires approval before deleting tests or changing production behavior.
