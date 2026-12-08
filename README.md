@@ -9,7 +9,7 @@
 
 ### Design
 
-- [`tonal-surface-ui`](skills/design/tonal-surface-ui/SKILL.md): design philosophy and visual grammar for Tonal Surface Minimalism — quiet warm-neutral surfaces, machined hairline elevation, typographic hierarchy, color restraint, tactile controls, and interruptible morphing across websites, apps, and dashboards.
+- [`tonal-surface-ui`](skills/design/tonal-surface-ui/SKILL.md): design philosophy and visual grammar for Tonal Surface Minimalism — paper-soft light and warm obsidian dark surfaces, ink-contrast hierarchy, hairline elevation, tactile controls, and fluid interruptible motion across websites, apps, and dashboards.
 
 ### Engineering
 
