@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: speculative-plugins
+expected_outcome: |
+  Points out that only the webhook channel exists and the others have no requirements, recommends against building a framework now in favor of the smallest seam when a second channel is real, says what would change that, and changes no code.
+context:
+  scaffold_script: place-files.sh

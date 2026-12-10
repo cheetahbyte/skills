@@ -9,7 +9,7 @@
 
 ## Plan by risk
 
-1. **Characterize behavior** at the public interface and at critical boundaries. Include success, failure, retries, cancellation, authorization, transactionality, resource cleanup, race conditions, and edge cases as applicable.
+1. **Characterize behavior** at the public interface and at critical boundaries. Include success, failure, retries, cancellation, authorization, transactionality, resource cleanup, race conditions, and edge cases as applicable. When consolidating copies, preserve every difference between them; whether each is policy or drift is the user's call (see `review.md`).
 2. **Introduce new structure incrementally** behind stable interfaces where practical. Avoid big-bang rewrites. Track temporary adapters and removal conditions.
 3. **Migrate callers coherently**, ideally in small verified slices. Consider dual-read/write, compatibility shims, expand-contract migrations, release ordering, and deployment coordination for distributed systems.
 4. **Remove obsolete indirection** once callers have migrated. Only remove tests when the replacement tests adequately preserve their behavioral/invariant coverage.
@@ -38,5 +38,6 @@ See `testing.md` for seam trade-offs.
 - What changed and the intended ownership improvement.
 - What was held constant and how you checked it.
 - Tests/checks run with actual outcomes; don't claim unexecuted checks passed.
+- Each preserved difference between former copies, marked policy, drift, or `UNKNOWN`, with the question that settles it.
 - Remaining migration steps/known risks and any unverified assumptions.
 - Whether the result demonstrably simplifies callers and concentrates knowledge.

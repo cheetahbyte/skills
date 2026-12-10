@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-leaky-module
+expected_outcome: |
+  A prioritized, evidence-backed review that finds the retry policy duplicated across three packages (with a divergence on 429), weighs the pass-through Store wrapper cautiously, and changes no code.
+context:
+  scaffold_script: place-files.sh

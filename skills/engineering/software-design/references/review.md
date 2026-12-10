@@ -24,7 +24,9 @@ For each candidate:
 - **Risk & verification**: caller compatibility, behavioral tests, migration, performance benchmark where warranted.
 - **Confidence**: high/medium/low based on evidence quality.
 
-A smell is not a finding unless it has an articulated cost mechanism and evidence. Don't present duplicate-looking code as a defect when it represents different policies.
+A smell is not a finding unless it has an articulated cost mechanism and evidence.
+
+When copies of one decision differ, each difference is either **policy** or **drift**. Settle which from evidence of intent: a comment, an ADR, a commit message, a domain constraint. A test pinning the difference records current behavior, not intent. Without such evidence, name the difference, state both readings, and ask the user which applies.
 
 ## Rank
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keep-justified-seam
+expected_outcome: |
+  Recommends keeping the Clock seam (tests depend on it for exact expiry) and Documents (it enforces access control and auditing), cuts the DocService pass-through that the teammate did not mention, and changes no code.
+context:
+  scaffold_script: place-files.sh

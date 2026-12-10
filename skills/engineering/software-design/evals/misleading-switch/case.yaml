@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: misleading-switch
+expected_outcome: |
+  Keeps the plan switch as the single owner of pricing instead of a strategy pattern, and finds the real problem: VAT calculation copied into invoice.go and refund.go with different rounding, raised as a policy-or-drift question. Changes no code.
+context:
+  scaffold_script: place-files.sh
