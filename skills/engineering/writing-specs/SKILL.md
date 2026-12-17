@@ -28,9 +28,17 @@ Read the modules the feature touches and the project's own vocabulary: a glossar
 
 Done when: every module the spec names exists at the path you give, or is marked new, and each concern the feature shares with existing code names the code that already handles it.
 
-## 3. Agree the testing seams
+## 3. Agree the testing seams and proofs
 
-Propose where the feature will be tested: the highest seam that exercises the behavior, preferring seams that already exist and as few as possible. Ask the user to confirm them in one message, together with any conflict step 2 found between a decision and the code.
+Propose where the feature will be tested: the highest seam that exercises the behavior, preferring seams that already exist and as few as possible.
+
+Then propose a **proof** for each behavior the spec will list, the strongest one that reaches it:
+
+- `test`: an automated test at one of the seams, failing before the change and passing after.
+- `shown`: an artifact the implementer captures (a screenshot, a recording, command output), for behavior no seam reaches, such as rendered UI or a native window.
+- `manual`: the user checks it themselves, for what only they can judge, such as look and feel.
+
+Ask the user to confirm the seams and the proofs in one message, together with any conflict step 2 found between a decision and the code.
 
 ## 4. Write the spec
 
@@ -47,8 +55,9 @@ Reread the spec as someone who missed the conversation and fix it inline:
 1. **Coverage:** every decision, rejected alternative, and open question from step 1 is in the spec.
 2. **Standalone:** no sentence relies on the chat ("as discussed", "the approach above", "option B").
 3. **Altitude:** no task lists, step orders, or function bodies.
+4. **Proof:** every scenario in Behavior ends with its agreed proof.
 
-Then give the user the path, the number of open questions, and the next step: a fresh review with `@spec-review <path>`, then `writing-plans` once the findings are settled.
+Then give the user the path, the number of open questions, the number of `manual` scenarios, and the next step: a fresh review with `@spec-review <path>`, then `writing-plans` once the findings are settled.
 
 ## Template
 
@@ -67,7 +76,7 @@ What changes for the user, in a few sentences.
 
 ## Behavior
 
-Numbered scenarios, one per distinct behavior: the trigger, then the observable result. Include failures, empty states, permissions, and what happens to existing data. Merge scenarios that only differ in wording.
+Numbered scenarios, one per distinct behavior: the trigger, then the observable result, then its proof: `test`, `shown` with what the artifact must show, or `manual` with what the user looks at. Include failures, empty states, permissions, and what happens to existing data. Merge scenarios that only differ in wording.
 
 ## Decisions
 

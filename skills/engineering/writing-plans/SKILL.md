@@ -31,14 +31,14 @@ Done when: no `UNKNOWN` remains, and every name the plan uses either exists in t
 
 Run this yourself, fix inline, and don't re-review:
 
-1. **Coverage:** every requirement and every decision maps to a task.
+1. **Coverage:** every requirement and every decision maps to a task, and every `test` or `shown` Acceptance line to the step that produces its proof.
 2. **Step scan:** each step lets the implementer write exactly one reasonable thing. A line that decides nothing is a gap; a function body that the signature and tests already determine is a transcript. Fix both.
 3. **Consistency:** names and signatures in later tasks match the Interfaces blocks of earlier ones exactly.
 4. **Proportion:** a plan longer than the code it describes has written the code instead. Replace bodies with signatures, test names, and assertions.
 
 ## 4. Hand off
 
-Link the plan and ask the user to review it. If tasks depend heavily on each other's interfaces, recommend one implementer for the whole plan; if they are independent, recommend one fresh agent per task with a review between tasks. Give the reason in one sentence.
+Link the plan and ask the user to review it. Name the `manual` Acceptance lines: those stay with the user. If tasks depend heavily on each other's interfaces, recommend one implementer for the whole plan; if they are independent, recommend one fresh agent per task with a review between tasks. Give the reason in one sentence.
 
 Name the review that follows implementation: `vet` in a fresh context (`@reviewer` in pi), against the spec this plan implements and the plan's Deviations section.
 
@@ -65,6 +65,14 @@ Project-wide rules every task inherits: version floors, dependency limits, namin
 
 What a reasonable implementer might add but must not.
 
+## Acceptance
+
+One line per scenario in the Source's Behavior section; without a spec, one per observable result the Goal implies. Each line: the scenario, its proof, and where the proof will be.
+
+- `test`: the test name and the task that writes it.
+- `shown`: the artifact path and what it must show, for behavior no test reaches (rendered UI, a native window).
+- `manual`: what the user looks at. It gets no step; the user checks it after implementation.
+
 ## Review focus
 
 Up to five inputs or failure modes the requirements imply but no test exercises yet, most likely first, each with the behavior a user would expect. Add a test for each to the task that owns the code. Write "None found" when you checked and found none.
@@ -84,6 +92,7 @@ Every file created or modified, with its single responsibility. Follow the exist
 - [ ] Run `<command>`. Expected: fails with `<message>`.
 - [ ] Implement `<signature>` in `<path>`. One line on the approach when the signature and test leave a choice; a code block only for an algorithm they don't determine or exact copy the requirements fix.
 - [ ] Run `<command>`. Expected: passes.
+- [ ] For each `shown` line this task owns: capture `<artifact>` to `<path>`. Expected: it shows `<what>`.
 - [ ] Checkpoint: the files to stage and the commit message. Commit only if the user has approved commits.
 
 ## Deviations
@@ -105,8 +114,8 @@ Lines that decide nothing don't belong in a plan: "TBD", "handle edge cases", "a
 ## Executing a plan
 
 1. Read the whole plan, then the Decisions, Constraints, and Out of scope sections again before touching code. They bind every task.
-2. Implement only the task you were given (or the next unchecked one). Follow its steps in order and tick each `- [ ]` as its result is checked.
+2. Implement only the task you were given (or the next unchecked one). Follow its steps in order and tick each `- [ ]` as its result is checked. A step you cannot carry out stays unticked: append `Blocked: <reason>` to its line.
 3. When the plan does not fit the codebase, adapt and keep going. Leave the task text as written: tick steps, and record every change in Deviations with what the plan said, what you did, and why. When a change would contradict Decisions, Constraints, Out of scope, or an Interfaces block another task consumes, still keep going: choose the option that is easiest to undo and mark the entry `needs decision`. Leave the spec unchanged.
-4. Run the task's verification command and the project's check command. Report what passed, what failed, and what was not run, and list every `needs decision` entry.
+4. Run the task's verification command and the project's check command. Report what passed, what failed, and what was not run, and list every `needs decision` entry. For each Acceptance line the task owns, report its proof: the passing test, the artifact path, or `unverified` with the reason.
 
-Done when: every step of the task is ticked or reported as blocked, every change the plan did not describe has a Deviations entry, and nothing outside the task's Files list changed unless a Deviations entry names it.
+Done when: every step of the task is ticked or marked `Blocked:` with a reason, every change the plan did not describe has a Deviations entry, and nothing outside the task's Files list changed unless a Deviations entry names it.
