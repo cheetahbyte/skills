@@ -24,7 +24,5 @@
 
 ### Other
 
-- [`google-developer-docs-style`](skills/other/google-developer-docs-style/SKILL.md): apply Google's clear, accessible, globally understandable style to documentation files and UI instructions.
-- [`straight-answer`](skills/other/straight-answer/SKILL.md): keep verdicts independent of the user's preferred answer when validating decisions, reviewing work, or writing advocacy.
 - [`writing-for-agents`](skills/other/writing-for-agents/SKILL.md): reference for writing skills, `AGENTS.md`, and `CLAUDE.md`. From [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 - [`terse`](skills/other/terse/SKILL.md): direct, concise user-facing replies: answer first, and remove filler, flattery, repetition, and unnecessary formatting without losing needed detail. Not invocable by the user or the model; load it with a session-start hook.
