@@ -70,7 +70,7 @@ What a reasonable implementer might add but must not.
 One line per scenario in the Source's Behavior section; without a spec, one per observable result the Goal implies. Each line: the scenario, its proof, and where the proof will be.
 
 - `test`: the test name and the task that writes it.
-- `shown`: the artifact path and what it must show, for behavior no test reaches (rendered UI, a native window).
+- `shown`: the artifact path under `docs/evidence/` and what it must show, for behavior no test reaches (rendered UI, a native window).
 - `manual`: what the user looks at. It gets no step; the user checks it after implementation.
 
 ## Review focus
@@ -92,7 +92,7 @@ Every file created or modified, with its single responsibility. Follow the exist
 - [ ] Run `<command>`. Expected: fails with `<message>`.
 - [ ] Implement `<signature>` in `<path>`. One line on the approach when the signature and test leave a choice; a code block only for an algorithm they don't determine or exact copy the requirements fix.
 - [ ] Run `<command>`. Expected: passes.
-- [ ] For each `shown` line this task owns: capture `<artifact>` to `<path>`. Expected: it shows `<what>`.
+- [ ] Capture <what> to `docs/evidence/<file>`. Expected: it shows <what the `shown` line requires>. One such step per `shown` line this task owns.
 - [ ] Checkpoint: the files to stage and the commit message. Commit only if the user has approved commits.
 
 ## Deviations
@@ -109,12 +109,14 @@ A task is the smallest unit with its own test cycle that a reviewer could reject
 
 A step is one action with a checkable result. A reference to another task points at its Interfaces block; never "similar to Task N".
 
+A `Run` step names one complete command line that works from the repository top as written, with any `cd dir &&` inside the code span, and that does not hide a failure: no `| tail`, no `; true`. The implementer runs it verbatim, so the harness can match the run to the step.
+
 Lines that decide nothing don't belong in a plan: "TBD", "handle edge cases", "add appropriate validation", "write tests for the above", or a name no task defines and the codebase doesn't contain.
 
 ## Executing a plan
 
 1. Read the whole plan, then the Decisions, Constraints, and Out of scope sections again before touching code. They bind every task.
-2. Implement only the task you were given (or the next unchecked one). Follow its steps in order and tick each `- [ ]` as its result is checked. A step you cannot carry out stays unticked: append `Blocked: <reason>` to its line.
+2. Implement only the task you were given (or the next unchecked one). Follow its steps in order and tick each `- [ ]` as its result is checked. Run each `Run` step's command exactly as written, from the repository top. A step you cannot carry out stays unticked: append `Blocked: <reason>` to its line.
 3. When the plan does not fit the codebase, adapt and keep going. Leave the task text as written: tick steps, and record every change in Deviations with what the plan said, what you did, and why. When a change would contradict Decisions, Constraints, Out of scope, or an Interfaces block another task consumes, still keep going: choose the option that is easiest to undo and mark the entry `needs decision`. Leave the spec unchanged.
 4. Run the task's verification command and the project's check command. Report what passed, what failed, and what was not run, and list every `needs decision` entry. For each Acceptance line the task owns, report its proof: the passing test, the artifact path, or `unverified` with the reason.
 
