@@ -13,7 +13,7 @@ Suggested organization:
 
 ## Optional HTML
 
-Use `templates/architecture-report.html` as an offline-capable single file with embedded CSS and SVG. Replace placeholder data with **verified** observations. Encode user/repository-supplied strings for HTML and avoid injecting untrusted arbitrary HTML. No external CDN dependency required; diagrams should render offline.
+Use [templates/architecture-report.html](../templates/architecture-report.html) as an offline-capable single file with embedded CSS and SVG. Replace placeholder data with **verified** observations. Encode user/repository-supplied strings for HTML and avoid injecting untrusted arbitrary HTML. No external CDN dependency required; diagrams should render offline.
 
 Good diagrams reflect the actual shape:
 

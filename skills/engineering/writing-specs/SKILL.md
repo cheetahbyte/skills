@@ -26,11 +26,13 @@ Done when: each decision has a reason, and nothing you assumed is filed as decid
 
 Read the modules the feature touches and the project's own vocabulary: a glossary, existing designs or ADRs, `AGENTS.md`. Then find **prior art**: how the codebase already solves the same concern elsewhere (how other secrets are stored, how other settings reach the UI, how other jobs report progress). A spec that ignores prior art reinvents it or contradicts it.
 
+If the feature changes the meaning of a domain term, use `domain-modeling` to check it against concrete cases. Bring unresolved conflicts to step 3. Record only agreed meanings in the spec; leave glossary and ADR edits for a requested domain update.
+
 Done when: every module the spec names exists at the path you give, or is marked new, and each concern the feature shares with existing code names the code that already handles it.
 
 ## 3. Agree the testing seams and proofs
 
-Propose where the feature will be tested: the highest seam that exercises the behavior, preferring seams that already exist and as few as possible.
+When the design changes a module’s public contract, use `codebase-design` to check what callers must know. Propose where the feature will be tested: the highest seam that exercises the behavior, preferring seams that already exist and as few as possible.
 
 Then propose a **proof** for each behavior the spec will list, the strongest one that reaches it:
 
@@ -57,7 +59,7 @@ Reread the spec as someone who missed the conversation and fix it inline:
 3. **Altitude:** no task lists, step orders, or function bodies.
 4. **Proof:** every scenario in Behavior ends with its agreed proof.
 
-Then give the user the path, the number of open questions, the number of `manual` scenarios, and the next step: a fresh review with `@spec-review <path>`, then `writing-plans` once the findings are settled.
+Then give the user the path, the number of open questions, the number of `manual` scenarios, and the next step: a fresh review against the code (`@spec-review <path>` if available), then `writing-plans` once the findings are settled.
 
 ## Template
 

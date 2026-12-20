@@ -1,16 +1,19 @@
-# Testing architecture: contracts, seams, adapters
+# Deepening: seams, adapters, tests
+
+How to place seams and test a module while deepening it. Uses the vocabulary in [SKILL.md](SKILL.md).
 
 ## Contract-first testing
 
-Test the behavior the interface promises: outputs, state transitions, durable effects, error semantics, ordering, performance when contractual. Prefer assertions that survive internal refactors. For critical paths, test failure behavior and invariants, not just happy paths.
+Test the behavior the interface promises: outputs, state transitions, durable effects, error semantics, ordering, performance when contractual. For critical paths, test failure behavior and invariants, not just happy paths.
 
-**Do not delete all internal tests as a rule.** Internal algorithm tests, property tests, fuzzing, fault injection, and deterministic state-machine checks can expose defects contract tests cannot diagnose efficiently. Replace redundant tests only after mapping coverage and risk.
+Internal algorithm tests, property tests, fuzzing, fault injection, and deterministic state-machine checks can expose defects contract tests cannot diagnose efficiently. Keep them; replace a test only after mapping its coverage and risk.
 
 ## Choose seams for a reason
 
 A seam earns its cost if it provides meaningful substitutability, isolates volatile/inaccessible infrastructure, creates clear ownership, simplifies callers, or supports operational boundaries. Two production implementations, or production plus a realistic test implementation, are evidence of a useful seam but **not a required count**. A single adapter may still be worthwhile for a third-party system or domain boundary.
 
-- Avoid defining an abstraction merely to mock every method in a class.
+- Define an abstraction for variability or ownership, not to mock every method in a class.
+- Keep internal seams (used by the module's own tests) out of its interface.
 - Prefer dependencies supplied at composition boundaries; don't thread a context across dozens of irrelevant functions if a narrower scoped owner is possible.
 - Avoid a globally mutable context as an accidental service locator. Where shared context is justified, document ownership and concurrency.
 - Use results instead of side effects where it naturally clarifies behavior, but not at the expense of essential transaction/IO semantics.

@@ -9,7 +9,7 @@
 
 ## Plan by risk
 
-1. **Characterize behavior** at the public interface and at critical boundaries. Include success, failure, retries, cancellation, authorization, transactionality, resource cleanup, race conditions, and edge cases as applicable. When consolidating copies, preserve every difference between them; whether each is policy or drift is the user's call (see `review.md`).
+1. **Characterize behavior** at the public interface and at critical boundaries. Include success, failure, retries, cancellation, authorization, transactionality, resource cleanup, race conditions, and edge cases as applicable. When consolidating copies, preserve every difference between them; whether each is policy or drift is the user's call (see [review.md](review.md)).
 2. **Introduce new structure incrementally** behind stable interfaces where practical. Avoid big-bang rewrites. Track temporary adapters and removal conditions.
 3. **Migrate callers coherently**, ideally in small verified slices. Consider dual-read/write, compatibility shims, expand-contract migrations, release ordering, and deployment coordination for distributed systems.
 4. **Remove obsolete indirection** once callers have migrated. Only remove tests when the replacement tests adequately preserve their behavioral/invariant coverage.
@@ -17,12 +17,7 @@
 
 ## Dependency ownership
 
-- In-process logic: combine when it improves locality; avoid inventing a port just for a mock.
-- Local-reproducible externalities: prefer representative in-memory/local implementations for integration tests where reliable.
-- Owned remote boundaries: test contract, transport, and failure semantics; ports/adapters can be justified by genuinely different deployment/test behaviors.
-- Third-party systems: isolate vendor-specific details where it reduces leakage; test normal + failure cases and use contract/sandbox testing as appropriate.
-
-See `testing.md` for seam trade-offs.
+Classify each dependency the refactor touches and choose its seam and tests from [`codebase-design`'s DEEPENING.md](../../codebase-design/DEEPENING.md), which also covers tests during refactors.
 
 ## Special hazards
 

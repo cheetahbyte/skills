@@ -30,13 +30,13 @@ When copies of one decision differ, each difference is either **policy** or **dr
 
 ## Rank
 
-Use **Strong / Worth exploring / Speculative / Keep** according to `SKILL.md`. Weight expected maintenance benefit against probability of future changes, implementation risk, and scope. High-risk design with hidden incorrectness may take priority over frequency.
+Use **Strong / Worth exploring / Speculative / Keep** as defined in [SKILL.md](../SKILL.md). Weight expected maintenance benefit against probability of future changes, implementation risk, and scope. High-risk design with hidden incorrectness may take priority over frequency.
 
 Limit main report to the most useful candidates (normally 3–7); summarize minor observations separately or omit them. Do not rank based purely on number of files, lines, or wrappers.
 
 ## Artifact choice
 
-Default to concise Markdown review in conversation/repo file if requested. If the user specifically requests a visual deliverable or it materially aids decisions, create a standalone offline-readable HTML report using `references/reporting.md`. Do not force HTML, a browser opening, or a temp file in environments where these are unavailable or unwelcome.
+Default to concise Markdown review in conversation/repo file if requested. If the user specifically requests a visual deliverable or it materially aids decisions, create a standalone offline-readable HTML report using [reporting.md](reporting.md). Do not force HTML, a browser opening, or a temp file in environments where these are unavailable or unwelcome.
 
 ## Review output template
 
